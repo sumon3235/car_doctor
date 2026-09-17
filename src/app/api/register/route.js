@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/dbConnect";
+import bcrypt from "bcrypt";
 
 const registerUser = async (payload) => {
     const { name, email, password } = payload;
@@ -10,6 +11,8 @@ const registerUser = async (payload) => {
     const user = await usersCollection.findOne({ email: payload.email });
 
     if (!user) {
+        const hashedPassword = await bcrypt.hash(password, 10)
+        payload.password = hashedPassword;
         const result = await usersCollection.insertOne(payload);
         return result;
     }

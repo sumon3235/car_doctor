@@ -1,8 +1,12 @@
+'use client'
+import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiMenu } from "react-icons/fi";
 
 const Navbar = () => {
+
+  const {data:session, status} = useSession();
 
   // Shared navigation links used in both the desktop navbar and mobile menu.
   const navMenu = () => {
@@ -27,7 +31,7 @@ const Navbar = () => {
               <FiMenu aria-label="Menu" className="h-5 w-5" />
             </div>
 
-            {/* Mobile navigation also contains the Register and Login links. */}
+            {/* Mobile navigation shows auth actions based on the current session. */}
             <ul
               tabIndex={-1}
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 text-lg font-semibold shadow"
@@ -36,9 +40,17 @@ const Navbar = () => {
                 navMenu()
               }
               <li className="mt-2 border-t border-gray-200 pt-2">
-                <Link href="/register">Register</Link>
+                {status === "authenticated" ? (
+                  <button type="button" onClick={() => signOut()} className="w-full text-left">
+                    Logout
+                  </button>
+                ) : (
+                  <Link href="/register">Register</Link>
+                )}
               </li>
-              <li><Link href="/login">Login</Link></li>
+              {status !== "authenticated" && (
+                <li><Link href="/login">Login</Link></li>
+              )}
             </ul>
           </div>
 
@@ -64,7 +76,16 @@ const Navbar = () => {
 
         {/* Register and Login show on desktop; Appointment stays visible at every size. */}
         <div className="navbar-end gap-2">
-          <Link
+
+        {
+          status === "authenticated" ?
+          (<><button
+          onClick={ () => signOut()}
+            className="btn btn-md hidden rounded-md border border-red-500 bg-red-500 px-5 font-semibold text-white transition-colors hover:border-red-600 hover:bg-red-600 lg:flex"
+          >
+            Logout 
+          </button></>) :
+           (<><Link
             href="/register"
             className="btn btn-md hidden rounded-md border border-red-200 bg-white px-5 font-semibold text-red-500 transition-colors hover:border-red-400 hover:bg-red-50 lg:flex"
           >
@@ -75,7 +96,9 @@ const Navbar = () => {
             className="btn btn-md hidden rounded-md border border-red-500 bg-red-500 px-5 font-semibold text-white transition-colors hover:border-red-600 hover:bg-red-600 lg:flex"
           >
             Login
-          </Link>
+          </Link></>)
+        }
+          
           <Link
             href="/appointment"
             className="btn btn-md rounded-md border border-red-200 bg-transparent px-5 font-semibold text-red-500 transition-colors hover:border-red-400 hover:bg-red-50"

@@ -1,11 +1,15 @@
 "use client";
 
+import SocialLogin from "@/app/components/socialLogin";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
 const RegisterForm = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
   
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -27,12 +31,13 @@ const RegisterForm = () => {
     const data = await response.json();
 
     if (!response.ok) {
-      alert(data.message);
+      toast.error(data.message || "Registration failed");
       return;
     }
 
-    alert(data.message);
+    toast.success(data.message || "Registration successful");
     form.reset();
+    router.push('/')
   };
 
   return (
@@ -118,6 +123,7 @@ const RegisterForm = () => {
         >
           Create account
         </button>
+      <SocialLogin action="sign up" />
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-500">

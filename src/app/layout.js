@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "../Components/Navbar";
+import { Toaster } from "react-hot-toast";
+import NextAuthProvider from "@/Providers/nextAuthProviders";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +27,15 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        
+        <NextAuthProvider>
+          
+        <Toaster></Toaster>
         <Navbar />
         {/* Keep the main website content within the 1140px layout width. */}
         <main className="mx-auto w-full flex-1">{children}</main>
+
+        </NextAuthProvider>
       </body>
     </html>
   );
