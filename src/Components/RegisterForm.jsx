@@ -1,6 +1,7 @@
 "use client";
 
 import SocialLogin from "@/app/components/socialLogin";
+import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -30,14 +31,22 @@ const RegisterForm = () => {
 
     const data = await response.json();
 
-    if (!response.ok) {
-      toast.error(data.message || "Registration failed");
-      return;
+    if (response.ok) {
+      const loginRes = await signIn("credentials",{
+        email: email,
+        password: password,
+        redirect: false
+      })
+      if(loginRes?.ok) {
+        toast.success(data.message || "Registration & Login successful");
+        form.reset();
+        router.push("/");
+        router.refresh();
+        return;
+      }
     }
 
-    toast.success(data.message || "Registration successful");
-    form.reset();
-    router.push('/')
+    toast.error(data.message || "Registration failed");
   };
 
   return (

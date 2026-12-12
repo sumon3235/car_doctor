@@ -57,9 +57,12 @@ const serviceDetailsPage = async ({ params }) => {
                   <p className="text-sm font-medium text-slate-400">Service price</p>
                   <p className="mt-1 text-4xl font-bold text-red-500">${data.price}</p>
                 </div>
-                <button className="btn border-0 bg-red-500 px-7 text-white hover:bg-red-600">
+                <Link
+                  href={`/checkout/${data._id}`}
+                  className="btn border-0 bg-red-500 px-7 text-white hover:bg-red-600"
+                >
                   Book this service
-                </button>
+                </Link>
               </div>
             </div>
           </div>
